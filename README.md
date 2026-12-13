@@ -1,11 +1,10 @@
-# My Capstone Project
 
-> **Students:** fill in this top section in Part 4, Step 13 of the guide. Replace everything in this box.
+# WashWise | Car Wash Management System
 
-**Live site:** https://your-app-name.onrender.com
-**Built by:** Your Name, CIS 4720
+**Live site:** Pending Render deployment  
+**Built by:** Alexis Vigil, CIS 4720
 
-One or two sentences about what your site keeps track of and who would use it.
+WashWise is a database web application designed to help car wash operators manage customer vehicles, track wash transactions, and monitor revenue. The application allows users to browse registered vehicles, view wash history, search customer and vehicle information, and compare wash performance by vehicle make.
 
 **Database design**
 
@@ -13,9 +12,11 @@ One or two sentences about what your site keeps track of and who would use it.
 
 | Table | What one row is |
 |---|---|
-| table_one | ... |
-| table_two | ... |
-| table_three | ... |
+| customers | An individual customer and their contact information |
+| vehicles | A registered vehicle connected to its owner |
+| wash_transactions | An individual car wash transaction, including the date and amount paid |
+
+The database is designed in third normal form (3NF) and uses primary and foreign keys to maintain relationships between customers, vehicles, and wash transactions.
 
 ---
 
@@ -66,15 +67,19 @@ On a Mac, type `python3` instead of `python`.
 
 `python check.py` tests most of these for you.
 
-- [ ] A topic of your own, with `settings.py` filled in
-- [ ] At least 3 tables in third normal form, each with a primary key
-- [ ] At least 2 foreign keys linking the tables
-- [ ] At least 10 rows in every table
-- [ ] All seven query files written, and every page working
-- [ ] Search uses the `:term` placeholder (never text pasted into the SQL)
-- [ ] An ER diagram saved as `erd.png` and shown in this README
-- [ ] The Generative AI review of your ER diagram saved as `erd-ai-review.pdf`, next to `erd.png`
-- [ ] **CIS 4720:** at least one view and one trigger
-- [ ] Every SQL statement has a short comment above it, in your own words
-- [ ] The top of this README filled in
+- [x] A topic of your own, with `settings.py` filled in
+- [x] At least 3 tables in third normal form, each with a primary key
+- [x] At least 2 foreign keys linking the tables
+- [x] At least 10 rows in every table
+- [x] All seven query files written, and every page working
+- [x] Search uses the `:term` placeholder (never text pasted into the SQL)
+- [x] An ER diagram saved as `erd.png` and shown in this README
+- [x] The Generative AI review of your ER diagram saved as `erd-ai-review.pdf`, next to `erd.png`
+- [x] **CIS 4720:** at least one view and one trigger
+- [x] Every SQL statement has a short comment above it, in your own words
+- [x] The top of this README filled in
 - [ ] Your work pushed to GitHub, deployed on Render, and added to your Capstone page
+
+## Testing Results
+
+All 15 automated database checks passed successfully with zero errors. Manual testing was also completed, including vehicle registration and duplicate license plate validation.

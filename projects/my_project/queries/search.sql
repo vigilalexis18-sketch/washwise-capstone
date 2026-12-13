@@ -1,12 +1,14 @@
-/* search.sql   SEARCH PAGE: rows that match what the visitor typed      (Part 4, Step 9 of the guide)
-   Returns many rows, with a column named id, just like list.sql.
-   Placeholders:  :term   the words typed in the search box
-   '%' || :term || '%' glues a % on each side of the search words, so
-   LIKE finds them anywhere in the text. || is how SQLite joins text
-   (MySQL uses CONCAT). In SQLite, LIKE ignores upper and lower case.
-   The words go in through the :term placeholder, never pasted into the
-   SQL itself. That is what keeps the search safe from SQL injection.
-
-   The library version: projects/library_example/queries/search.sql
-   Write your SQL below this comment. */
-
+-- Searches for vehicles using vehicle information or the owner's name
+SELECT
+    v.vehicle_id AS id,
+    v.make || ' ' || v.model AS "Vehicle",
+    v.model_year AS "Year",
+    v.license_plate AS "License Plate",
+    c.first_name || ' ' || c.last_name AS "Owner"
+FROM vehicles AS v
+JOIN customers AS c
+    ON v.customer_id = c.customer_id
+WHERE v.make || ' ' || v.model LIKE '%' || :term || '%'
+    OR v.license_plate LIKE '%' || :term || '%'
+    OR c.first_name || ' ' || c.last_name LIKE '%' || :term || '%'
+ORDER BY v.make, v.model;

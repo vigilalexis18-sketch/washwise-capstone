@@ -1,9 +1,19 @@
-/* detail.sql   DETAIL PAGE: one item, everything about it      (Part 4, Step 7 of the guide)
-   Returns ONE row (or none, if the id does not exist). The first column
-   after id becomes the page heading; every other column is listed below
-   it with its alias as the label.
-   Placeholders:  :id   the id of the row that was clicked
-
-   The library version: projects/library_example/queries/detail.sql
-   Write your SQL below this comment. */
-
+-- Shows the selected vehicle, owner information, and wash totals
+SELECT
+    v.vehicle_id AS id,
+    v.make || ' ' || v.model AS "Vehicle",
+    v.model_year AS "Year",
+    v.license_plate AS "License Plate",
+    c.first_name || ' ' || c.last_name AS "Owner",
+    c.email AS "Email",
+    c.phone AS "Phone",
+    (SELECT COUNT(*)
+     FROM wash_transactions AS w
+     WHERE w.vehicle_id = v.vehicle_id) AS "Total Washes",
+    (SELECT PRINTF('$%.2f', COALESCE(SUM(w.amount_paid), 0))
+     FROM wash_transactions AS w
+     WHERE w.vehicle_id = v.vehicle_id) AS "Total Spent"
+FROM vehicles AS v
+JOIN customers AS c
+    ON v.customer_id = c.customer_id
+WHERE v.vehicle_id = :id;

@@ -1,46 +1,50 @@
-# YOUR project's names and labels. Fill these in during Part 4, Step 2 of
-# the guide (docs/04-write-your-sql.md). Change only the text inside the
-# quotes. projects/library_example/settings.py shows every one filled in.
+# Website names and labels for the WashWise project
 
-SITE_NAME = "My Capstone Project"            # the name at the top of every page
-TAGLINE = "One sentence about what this site keeps track of."
-ICON = "database"                            # any icon name from icons.getbootstrap.com
+SITE_NAME = "WashWise"
+TAGLINE = "Manage customer vehicles, track wash history, and monitor revenue."
+ICON = "car-front-fill"
 
-YOUR_NAME = "Your Name"
-COURSE = "CIS 4720"                          # or CIS 2020
-GITHUB_URL = ""                              # your repository address, once you have one
+YOUR_NAME = "Alexis Vigil"
+COURSE = "CIS 4720"
+GITHUB_URL = "https://github.com/vigilalexis18-sketch/washwise-capstone"
 
-# What one row on the Browse page is called, for example "recipe" and "recipes"
-ITEM = "item"
-ITEMS = "items"
+# Each row on the Browse page represents a vehicle
+ITEM = "vehicle"
+ITEMS = "vehicles"
 
-BROWSE_TITLE = "All items"
-BROWSE_INTRO = "Every item, in order. Click one to see its details."
+# Browse page
+BROWSE_TITLE = "Registered Vehicles"
+BROWSE_INTRO = "View registered vehicles and their owners. Select a vehicle to see its details and wash history."
 
-DETAIL_RELATED_TITLE = "Related rows"
-DETAIL_RELATED_EMPTY = "Nothing related to this one yet."
+# Vehicle details and wash history
+DETAIL_RELATED_TITLE = "Wash History"
+DETAIL_RELATED_EMPTY = "No wash transactions have been recorded for this vehicle."
 
-SEARCH_HINT = "Search by name"
+# Search page
+SEARCH_HINT = "Search by make, model, license plate, or customer name"
 
-REPORT_TITLE = "Summary"
-REPORT_INTRO = "One sentence about what this report counts or averages."
+# Report page
+REPORT_TITLE = "Wash Performance by Vehicle Make"
+REPORT_INTRO = "Compare wash volume and total revenue across different vehicle makes."
 
-ADD_TITLE = "Add an item"
+# Add page
+ADD_TITLE = "Register a Vehicle"
 
-# One entry for each box on the Add page, in the order they should appear.
-# The name must match a placeholder in queries/add.sql (name "title" fills
-# :title). Leave this list empty until you reach Step 11 of Part 4.
-#
-#   type "text"    a text box
-#   type "number"  a number box
-#   type "date"    a date picker, saved as YYYY-MM-DD
-#   type "select"  a dropdown, filled by the query file named in "options"
-#
-# Example, from the library:
-#   ADD_FORM = [
-#       {"name": "title", "label": "Title", "type": "text", "required": True},
-#       {"name": "author_id", "label": "Author", "type": "select",
-#        "options": "queries/add_options.sql", "required": True},
-#       {"name": "pages", "label": "Pages", "type": "number"},
-#   ]
-ADD_FORM = []
+# The registration form will be completed in Step 11
+ADD_FORM = [
+    {"name": "customer_id", "label": "Vehicle Owner",
+     "type": "select", "options": "queries/add_customer_options.sql",
+     "required": True},
+
+    {"name": "make", "label": "Vehicle Make",
+     "type": "text", "required": True},
+
+    {"name": "model", "label": "Vehicle Model",
+     "type": "text", "required": True},
+
+    {"name": "model_year", "label": "Model Year",
+     "type": "number", "required": True},
+
+    {"name": "license_plate", "label": "License Plate",
+     "type": "text", "required": True},
+]

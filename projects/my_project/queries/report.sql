@@ -1,8 +1,11 @@
-/* report.sql   REPORT PAGE: a summary with GROUP BY      (Part 4, Step 10 of the guide)
-   Returns one row per group. If the LAST column is a number, the page
-   also draws a bar for it, so put the number you want to compare last.
-   Placeholders: none.
-
-   The library version: projects/library_example/queries/report.sql
-   Write your SQL below this comment. */
-
+-- Compares the number of vehicles, total washes, and revenue by vehicle make
+SELECT
+    v.make AS "Vehicle Make",
+    COUNT(DISTINCT v.vehicle_id) AS "Registered Vehicles",
+    COUNT(w.transaction_id) AS "Total Washes",
+    ROUND(COALESCE(SUM(w.amount_paid), 0), 2) AS "Total Revenue ($)"
+FROM vehicles AS v
+LEFT JOIN wash_transactions AS w
+    ON v.vehicle_id = w.vehicle_id
+GROUP BY v.make
+ORDER BY SUM(w.amount_paid) DESC;
